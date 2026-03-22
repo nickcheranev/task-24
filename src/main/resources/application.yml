@@ -1,0 +1,70 @@
+spring:
+  data:
+    rest:
+      base-path: /api
+
+  datasource:
+    url: jdbc:h2:mem:testdb
+
+  jpa:
+    generate-ddl: false
+    show-sql: false
+    hibernate:
+      ddl-auto: none
+
+  h2:
+    console:
+      path: /h2-console
+      settings:
+        web-allow-others: true
+
+  banner:
+    # Файл баннера
+    location: banner.txt
+
+  output:
+    ansi:
+      # Цветной вывод в консоль
+      enabled: ALWAYS
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: "*"
+  metrics:
+    enable:
+      web: true
+      data: true
+      distribution: true
+      jvm: true
+      system: true
+      process: true
+      hikaricp: true
+      tomcat: true
+      jdbc: true
+      http: true
+      logback: true
+  endpoint:
+    logfile:
+      external-file: application.log
+
+logging:
+  level:
+    root: info
+#    ru:
+#      diasoft:
+#        ncheranev:
+#          otus: info
+#    org:
+#      jdbc:
+#        datasource:
+#          init: debug
+#      hibernate:
+#        SQL: debug
+#        orm:
+#          jdbc:
+#            bind: trace
+#          results:
+#            graph:
+#              AST: debug
